@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TourTravelYou - Travel Partner Terbaik Anda</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. SETUP STYLE & WARNA --- */
+        :root {
+            --primary: #0F172A;      /* Navy Gelap */
+            --secondary: #334155;    /* Abu Tua */
+            --accent: #C5A059;       /* Emas/Luxury */
+            --accent-hover: #b08d4a; 
+            --light: #F8FAFC;        /* Background Terang */
+            --white: #ffffff;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+            --header-height: 80px;
+            --wa-color: #25D366;
+            --direct-color: #0ea5e9; /* Warna Tombol Pesan Langsung */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--secondary);
+            background-color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden; 
+        }
+
+        /* Typography */
+        h1 { font-family: 'Playfair Display', serif; color: var(--primary); line-height: 1.2; font-size: clamp(2.5rem, 5vw, 3.5rem); }
+        h2 { font-family: 'Playfair Display', serif; color: var(--primary); line-height: 1.2; font-size: clamp(2rem, 4vw, 2.5rem); }
+        h3 { font-family: 'Playfair Display', serif; color: var(--primary); line-height: 1.2; }
+        
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; height: auto; }
+        
+        .container { 
+            max-width: 1240px; 
+            margin: 0 auto; 
+            padding: 0 24px; 
+            width: 100%;
+        }
+
+        /* --- 2. TOMBOL & KOMPONEN --- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 24px;
+            background: var(--accent); color: var(--white);
+            font-weight: 600; border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+            border: 1px solid transparent; cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            white-space: nowrap; 
+            text-align: center;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        
+        .btn-wa { background-color: var(--wa-color); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+        .btn-wa:hover { background-color: #1ebc57; }
+
+        .btn-web { background-color: var(--primary); box-shadow: 0 4px 15px rgba(15, 23, 42, 0.3); }
+        .btn-web:hover { background-color: #1e293b; }
+
+        .btn-direct { background-color: var(--direct-color); box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); }
+        .btn-direct:hover { background-color: #0284c7; }
+
+        .btn-gold { background-color: var(--accent); }
+        .btn-gold:hover { background-color: var(--accent-hover); }
+
+        .btn-sm { padding: 10px 20px; font-size: 0.9rem; margin-top: 15px; width: 100%; border-radius: 50px; }
+        .btn-outline { background: transparent; border: 2px solid var(--white); box-shadow: none; }
+        .btn-outline:hover { background: var(--white); color: var(--primary); }
+
+        .section-header { text-align: center; margin-bottom: 50px; padding: 0 10px; }
+        .section-header h2 { margin-bottom: 16px; position: relative; display: inline-block; }
+        .section-header h2::after {
+            content: ''; display: block; width: 60px; height: 3px; 
+            background: var(--accent); margin: 10px auto 0;
+        }
+        .section-header p { max-width: 600px; margin: 0 auto; color: #64748B; font-size: 1rem;}
+        section { padding: 80px 0; }
+
+        .text-white h2, .text-white p { color: var(--white); }
+        .text-white p { color: #cbd5e1; }
+
+        /* --- 3. NAVBAR --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            height: var(--header-height); display: flex; align-items: center; transition: 0.3s;
+        }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { font-weight: 600; font-size: 0.95rem; color: var(--primary); position: relative; }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 0; background-color: var(--accent); transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; color: var(--primary); }
+
+        /* --- 4. HERO SECTION --- */
+        .hero {
+            height: 100vh; height: 100svh; min-height: 600px;
+            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.4)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white);
+        }
+        .hero-content { max-width: 800px; padding: 0 20px; animation: fadeIn Up 1s ease-out; }
+        .hero h1 { margin-bottom: 24px; font-weight: 700; }
+        .hero p { font-size: clamp(1rem, 2vw, 1.25rem); margin-bottom: 40px; opacity: 0.9; font-weight: 300; }
+        .hero div { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+        /* --- 5. GRID SYSTEM --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .car-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        
+        .card, .car-card {
+            background: var(--white); border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow); transition: all 0.4s ease; border: 1px solid rgba(0,0,0,0.03);
+            display: flex; flex-direction: column;
+        }
+        .card:hover, .car-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px -15px rgba(0,0,0,0.15); }
+        
+        .card-img-wrapper { overflow: hidden; height: 240px; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .card:hover img { transform: scale(1.1); }
+        .card-body { padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-meta { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 0.9rem; color: #64748B; }
+        .card-meta i { color: var(--accent); margin-right: 5px; }
+        .price-tag { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+
+        .car-card { padding: 24px; display: flex; align-items: center; gap: 20px; flex-direction: column; text-align: center; }
+        .car-card img { width: 100%; max-width: 250px; height: auto; border-radius: 8px; margin-bottom: 15px; }
+        .car-details { width: 100%; }
+        .car-details h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 5px; }
+        .car-specs { font-size: 0.9rem; color: #64748B; margin-bottom: 15px; display: flex; justify-content: center; gap: 15px; }
+        .car-price { color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 15px; display: block; }
+
+        /* --- 6. MODAL & FOOTER BUTTONS --- */
+        .modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: #fff; animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+        .modal-content {
+            width: 100%; height: 100%; display: flex; flex-direction: column; background-color: #fff;
+        }
+
+        .modal-header {
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            padding: 15px 24px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 10;
+        }
+        .modal-header h3 { margin: 0; font-size: 1.2rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--primary); }
+        .close-modal { 
+            background: #f1f5f9; width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); font-size: 20px; cursor: pointer; transition: 0.3s; 
+        }
+        .close-modal:hover { background: #e2e8f0; color: var(--accent); }
+
+        .modal-body { 
+            flex: 1; padding: 0; overflow-y: auto; 
+            width: 100%; margin: 0 auto;
+        }
+
+        /* CUSTOM FOOTER YANG LEBIH RAPI & RESPONSIF */
+        .modal-footer { 
+            padding: 16px 20px; 
+            background: var(--white); 
+            border-top: 1px solid #eee;
+            position: sticky; bottom: 0; z-index: 20;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.03);
+            
+            /* Grid System untuk tombol */
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; /* Default Laptop: 3 Kolom */
+            gap: 12px;
+        }
+
+        .modal-footer .btn {
+            width: 100%;
+            padding: 14px 10px; 
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Detail View Styling */
+        .detail-view { display: block; padding-bottom: 40px; max-width: 800px; margin: 0 auto; width: 100%; }
+        .modal-hero-img { 
+            width: 100%; height: 350px; object-fit: cover; 
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+        .detail-content { padding: 0 24px; margin-top: -40px; position: relative; }
+        
+        .modal-title-box {
+            background: white; padding: 24px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-bottom: 30px;
+        }
+        .modal-price-large { color: var(--accent); font-weight: 800; font-size: 1.8rem; margin-top: 5px; }
+        
+        .features-box {
+            background: #F8FAFC; border-radius: 16px; padding: 24px; margin-bottom: 24px;
+            border: 1px solid #E2E8F0;
+        }
+        .features-box h4 { margin-bottom: 15px; color: var(--primary); }
+        .custom-list { padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .custom-list li { 
+            display: flex; align-items: center; gap: 12px; font-size: 1rem; color: var(--secondary);
+        }
+        .custom-list li i { 
+            color: var(--white); background: var(--accent); 
+            min-width: 24px; width: 24px; height: 24px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; font-size: 0.7rem;
+        }
+
+        /* Form & About Styles */
+        .form-view { display: none; padding: 40px 24px; max-width: 800px; margin: 0 auto; width: 100%; }
+        .form-card {
+            background: white; border-radius: 20px; padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05); border: 1px solid #eee;
+        }
+        .form-title { font-size: 1.5rem; color: var(--primary); margin-bottom: 20px; text-align: center; font-weight: 700; }
+        
+        .about-view-content { padding: 0 24px 40px; margin-top: -40px; position: relative; }
+        .about-text-block { color: var(--secondary); font-size: 1rem; margin-bottom: 20px; text-align: justify; line-height: 1.8; }
+        .about-list { margin: 15px 0 25px 20px; color: var(--secondary); }
+        .about-list li { margin-bottom: 10px; list-style-type: disc; }
+
+        .product-summary { 
+            background: #eff6ff; padding: 20px; border-radius: 12px; 
+            margin-bottom: 25px; border-left: 4px solid var(--direct-color); 
+        }
+        .summary-header { display: flex; justify-content: space-between; border-bottom: 1px dashed #cbd5e1; padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .summary-features-list { list-style: none; padding: 0; font-size: 0.9rem; color: #64748B; }
+        .summary-features-list li { margin-bottom: 5px; padding-left: 15px; position: relative; }
+        .summary-features-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+
+        .custom-input {
+            width: 100%; padding: 14px; border: 2px solid #e2e8f0;
+            border-radius: 10px; margin-bottom: 20px; outline: none; transition: 0.3s;
+            font-family: inherit; font-size: 1rem;
+        }
+        .custom-input:focus { border-color: var(--accent); background: #fff; }
+        
+        /* --- 7. ADVENTURE & OTHERS --- */
+        .adventure { background: var(--primary); color: var(--white); position: relative; overflow: hidden; }
+        .adventure .card-body p, .adventure .card-meta { color: #64748B; } 
+        .adventure .section-header p { color: #94A3B8; }
+
+        .about-section { background-color: var(--white); }
+        .about-content { display: flex; gap: 50px; align-items: center; flex-wrap: wrap; }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-image { flex: 1; min-width: 300px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+
+        .contact-wrapper {
+            background: var(--white); border-radius: 24px; padding: 60px;
+            box-shadow: var(--shadow); max-width: 900px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+        }
+        .contact-info-item { margin-bottom: 20px; display: flex; align-items: start; gap: 15px; }
+        .contact-info-item i { color: var(--accent); font-size: 1.2rem; margin-top: 5px; }
+        .form-control {
+            width: 100%; padding: 16px; border: 1px solid #E2E8F0;
+            border-radius: 12px; background: #F8FAFC; margin-bottom: 20px;
+            font-family: inherit; outline: none; transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--accent); background: var(--white); }
+
+        footer { background: var(--primary); color: #94A3B8; padding: 80px 0 30px; text-align: center; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); margin-bottom: 20px; display: inline-block; }
+        .footer-socials a {
+            display: inline-flex; width: 45px; height: 45px;
+            background: rgba(255,255,255,0.05); color: var(--white);
+            border-radius: 50%; align-items: center; justify-content: center;
+            margin: 0 8px; transition: 0.3s;
+        }
+        .footer-socials a:hover { background: var(--accent); transform: translateY(-3px); }
+
+        /* --- 8. FLOATING BUTTONS & CHAT WIDGET (NEW) --- */
+        .float-container {
+            position: fixed; bottom: 30px; right: 30px;
+            z-index: 999; display: flex; flex-direction: column; gap: 15px; align-items: flex-end;
+        }
+
+        .float-btn {
+            width: 64px; height: 64px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: white; cursor: pointer; transition: 0.3s;
+            position: relative;
+        }
+        
+        .float-wa { background: #25D366; animation: pulse 3s infinite; }
+        .float-chat { background: var(--primary); border: 2px solid var(--accent); }
+        .float-chat:hover { transform: scale(1.1); background: var(--secondary); }
+
+        /* Widget Live Chat */
+        .chat-widget-container {
+            position: fixed; bottom: 100px; right: 30px;
+            width: 350px; height: 500px;
+            background: white; border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            z-index: 2100; display: none;
+            flex-direction: column; overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .chat-header {
+            background: var(--primary); padding: 20px;
+            color: white; display: flex; justify-content: space-between; align-items: center;
+        }
+        .chat-header h4 { font-family: 'Playfair Display', serif; margin: 0; font-size: 1.1rem; }
+        .chat-header span { font-size: 0.8rem; color: var(--accent); display: block; }
+        .close-chat { cursor: pointer; font-size: 1.2rem; opacity: 0.8; transition: 0.2s; }
+        .close-chat:hover { opacity: 1; color: var(--accent); }
+
+        .chat-messages {
+            flex: 1; padding: 20px; overflow-y: auto; background: #F8FAFC;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+
+        .message-bubble {
+            max-width: 80%; padding: 12px 16px; font-size: 0.9rem;
+            border-radius: 12px; position: relative; word-wrap: break-word;
+        }
+        
+        /* CSS UNTUK BALASAN ADMIN & USER */
+        .msg-in {
+            /* Pesan Admin / CS: Muncul di Kiri, Putih */
+            align-self: flex-start; background: white; color: var(--secondary);
+            border-bottom-left-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+        
+        .msg-out {
+            /* Pesan User: Muncul di Kanan, Biru Gelap (Primary) */
+            align-self: flex-end; background: var(--primary); color: white;
+            border-bottom-right-radius: 2px;
+        }
+        
+        .msg-time { display: block; font-size: 0.7rem; margin-top: 5px; opacity: 0.7; text-align: right; }
+
+        .chat-input-area {
+            padding: 15px; background: white; border-top: 1px solid #eee;
+            display: flex; gap: 10px;
+        }
+        .chat-input {
+            flex: 1; padding: 10px 15px; border: 1px solid #e2e8f0;
+            border-radius: 50px; outline: none; font-size: 0.9rem; transition: 0.2s;
+        }
+        .chat-input:focus { border-color: var(--accent); }
+        .chat-send-btn {
+            background: var(--accent); color: white; width: 40px; height: 40px;
+            border-radius: 50%; border: none; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .chat-send-btn:hover { background: var(--accent-hover); transform: scale(1.1); }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+
+        /* --- MEDIA QUERIES (TABLET & MOBILE) --- */
+        @media (max-width: 960px) {
+            .about-content, .contact-wrapper { flex-direction: column; grid-template-columns: 1fr; }
+            .about-image { margin-top: 30px; }
+            .contact-wrapper { padding: 40px 30px; }
+        }
+
+        @media (max-width: 768px) {
+            /* Navbar Mobile */
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 80%; height: 100vh;
+                background: var(--white); flex-direction: column; justify-content: center;
+                padding: 40px; box-shadow: -10px 0 30px rgba(0,0,0,0.1); transition: 0.4s ease;
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; z-index: 1001; }
+            
+            /* Card Adjustment */
+            .car-card { flex-direction: column; text-align: center; }
+            .car-card img { width: 100%; max-width: 100%; }
+            .btn-sm { width: 100%; text-align: center; }
+            
+            /* Modal Mobile */
+            .modal-hero-img { height: 200px; }
+            .detail-content { margin-top: -30px; }
+            .form-card { padding: 20px; }
+
+            /* --- FOOTER TOMBOL RAPI DI HP --- */
+            .modal-footer { 
+                grid-template-columns: 1fr 1fr; /* 2 Kolom */
+                padding: 12px 16px;
+                gap: 10px;
+            }
+            
+            #directBookBtn {
+                grid-column: span 2; 
+                order: 1; /* Urutan pertama */
+            }
+
+            #waLink { order: 2; }
+            #webBookBtn { order: 3; }
+
+            .modal-footer .btn {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            /* Chat Widget Mobile */
+            .chat-widget-container { width: 90%; right: 5%; bottom: 100px; height: 60vh; }
+        }
+
+        @media (max-width: 480px) {
+            /* HP Sangat Kecil */
+            .container { padding: 0 16px; }
+            .section-header h2::after { width: 40px; }
+            .card-body { padding: 20px; }
+            .price-tag { font-size: 1.1rem; }
+            
+            /* Floating Buttons */
+            .float-btn { width: 55px; height: 55px; font-size: 28px; }
+            .float-container { bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">TourTravel<span>You</span></a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" onclick="window.toggleMenu()">Beranda</a></li>
+                    <li><a href="#services" onclick="window.toggleMenu()">Paket Wisata</a></li>
+                    <li><a href="#rental" onclick="window.toggleMenu()">Sewa Mobil</a></li>
+                    <li><a href="#adventure" onclick="window.toggleMenu()">Mendaki</a></li>
+                    <li><a href="#about" onclick="window.toggleMenu()">Tentang Kami</a></li>
+                    <li><a href="#contact" onclick="window.toggleMenu()">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" onclick="window.toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Jelajahi Dunia Bersama <br>TourTravelYou</h1>
+            <p>Mitra perjalanan premium Anda. Menyediakan paket wisata terbaik, armada nyaman, dan petualangan tak terlupakan.</p>
+            <div>
+                <a href="#services" class="btn btn-gold">Lihat Paket</a>
+                <a href="#contact" class="btn btn-outline">Konsultasi Trip</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Destinasi Populer</h2>
+                <p>Paket wisata pilihan yang telah kami kurasi untuk pengalaman liburan terbaik Anda.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1507786435777-7e61448b556f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Danau Toba">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta"><span><i class="fas fa-clock"></i> 3 Hari 2 Malam</span><span><i class="fas fa-star"></i> 4.9</span></div>
+                        <h3>Eksotis Danau Toba</h3>
+                        <p style="color:#666; margin-bottom:20px; font-size:0.95rem;">Nikmati keindahan danau vulkanik terbesar dengan akomodasi premium.</p>
+                        <div class="card-meta">
+                            <span class="price-tag">IDR 2.500K</span>
+                            <button class="btn btn-sm btn-gold view-detail"
+                                data-type="tour"
+                                data-name="Paket Danau Toba 3H2M"
+                                data-price="IDR 2.500.000 / Pax"
+                                data-img="https://images.unsplash.com/photo-1507786435777-7e61448b556f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                data-desc="Jelajahi keajaiban Danau Toba, Pulau Samosir, dan Bukit Simarjarunjung dalam perjalanan 3 hari yang menyenangkan."
+                                data-list="Transportasi Full AC (Innova/Hiace)|Hotel Bintang 3 (2 Malam)|Makan Sesuai Program (Halal)|Tiket Masuk Objek Wisata|Ferry Penyeberangan Samosir|Guide Profesional">
+                                Lihat Detail & Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1596401057633-565652b5e2f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berastagi">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta"><span><i class="fas fa-clock"></i> 2 Hari 1 Malam</span><span><i class="fas fa-star"></i> 4.8</span></div>
+                        <h3>Sejuknya Berastagi</h3>
+                        <p style="color:#666; margin-bottom:20px; font-size:0.95rem;">Wisata petik buah, pasar tradisional, dan pemandian air panas alam.</p>
+                        <div class="card-meta">
+                            <span class="price-tag">IDR 1.200K</span>
+                            <button class="btn btn-sm btn-gold view-detail"
+                                data-type="tour"
+                                data-name="Paket Berastagi 2H1M"
+                                data-price="IDR 1.200.000 / Pax"
+                                data-img="https://images.unsplash.com/photo-1596401057633-565652b5e2f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                data-desc="Nikmati udara sejuk pegunungan Berastagi, mengunjungi Pasar Buah, Gundaling, dan Air Terjun Sipiso-piso."
+                                data-list="Transportasi Full AC|Hotel Bintang 3 (1 Malam)|Makan Sesuai Program|Tiket Masuk Wisata|Wisata Petik Buah|Air Panas Sidebuk-debuk">
+                                Lihat Detail & Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Medan City">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta"><span><i class="fas fa-clock"></i> 1 Hari Trip</span><span><i class="fas fa-star"></i> 4.7</span></div>
+                        <h3>Medan Heritage</h3>
+                        <p style="color:#666; margin-bottom:20px; font-size:0.95rem;">Jelajahi Istana Maimun, sejarah kota, dan wisata kuliner durian.</p>
+                        <div class="card-meta">
+                            <span class="price-tag">IDR 500K</span>
+                            <button class="btn btn-sm btn-gold view-detail"
+                                data-type="tour"
+                                data-name="City Tour Medan"
+                                data-price="IDR 500.000 / Pax"
+                                data-img="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                data-desc="Keliling kota Medan mengunjungi bangunan bersejarah dan mencicipi kuliner khas Medan yang legendaris."
+                                data-list="Transportasi Full AC|Makan Siang (1x)|Tiket Masuk Istana Maimun|Kunjungan Tjong A Fie Mansion|Wisata Durian Ucok (Biaya Pribadi)">
+                                Lihat Detail & Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rental" style="background-color: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Armada Premium</h2>
+                <p>Kendaraan bersih, terawat, dan supir berpengalaman siap mengantar Anda.</p>
+            </div>
+
+            <div class="car-grid">
+                <div class="car-card">
+                    <img src="https://www.toyota.astra.co.id/sites/default/files/2021-08/1_innova%20v%20luxury%20white_0.png" alt="Innova">
+                    <div class="car-details">
+                        <h3>Innova Reborn</h3>
+                        <div class="car-specs"><span><i class="fas fa-user"></i> 7 Kursi</span><span><i class="fas fa-snowflake"></i> AC Dingin</span></div>
+                        <div class="car-price">IDR 800K <small>/hari</small></div>
+                        <button class="btn btn-sm btn-gold view-detail" 
+                            data-type="car"
+                            data-name="Innova Reborn" 
+                            data-price="IDR 800.000 / Hari" 
+                            data-img="https://www.toyota.astra.co.id/sites/default/files/2021-08/1_innova%20v%20luxury%20white_0.png"
+                            data-desc="Innova Reborn adalah pilihan terbaik untuk kenyamanan keluarga. Suspensi empuk, kabin senyap, dan bagasi luas."
+                            data-list="Unit Mobil Bersih (Full AC)|Jasa Supir Berpengalaman|BBM (Bahan Bakar)|Durasi 12 Jam / Full Day|Air Mineral">
+                            Lihat Detail & Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <img src="https://www.toyota.astra.co.id/sites/default/files/2022-04/1%20super%20white.png" alt="Hiace">
+                    <div class="car-details">
+                        <h3>Toyota Hiace</h3>
+                        <div class="car-specs"><span><i class="fas fa-user"></i> 14 Kursi</span><span><i class="fas fa-suitcase"></i> Bagasi Luas</span></div>
+                        <div class="car-price">IDR 1.200K <small>/hari</small></div>
+                        <button class="btn btn-sm btn-gold view-detail" 
+                            data-type="car"
+                            data-name="Toyota Hiace" 
+                            data-price="IDR 1.200.000 / Hari" 
+                            data-img="https://www.toyota.astra.co.id/sites/default/files/2022-04/1%20super%20white.png"
+                            data-desc="Solusi tepat untuk rombongan. Toyota Hiace menawarkan kabin yang sangat luas dengan atap tinggi."
+                            data-list="Unit Mobil Hiace Commuter|Jasa Supir Pariwisata|BBM (Bahan Bakar)|Durasi 12 Jam / Full Day|Mic & Audio System">
+                            Lihat Detail & Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <img src="https://www.toyota.astra.co.id/sites/default/files/2021-11/1-avanza-purplish-silver.png" alt="Avanza">
+                    <div class="car-details">
+                        <h3>All New Avanza</h3>
+                        <div class="car-specs"><span><i class="fas fa-user"></i> 6 Kursi</span><span><i class="fas fa-bolt"></i> Lincah</span></div>
+                        <div class="car-price">IDR 500K <small>/hari</small></div>
+                        <button class="btn btn-sm btn-gold view-detail" 
+                            data-type="car"
+                            data-name="All New Avanza" 
+                            data-price="IDR 500.000 / Hari" 
+                            data-img="https://www.toyota.astra.co.id/sites/default/files/2021-11/1-avanza-purplish-silver.png"
+                            data-desc="Kendaraan ekonomis yang tangguh dan lincah untuk perjalanan dalam kota maupun luar kota."
+                            data-list="Unit Mobil All New Avanza|Jasa Supir Ramah|BBM (Bahan Bakar)|Durasi 12 Jam / Full Day|Audio Bluetooth">
+                            Lihat Detail & Pesan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="adventure" class="adventure text-white">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color:var(--white);">Paket Pendakian Gunung</h2>
+                <p style="color:#94a3b8;">Rasakan sensasi matahari terbit dari puncak Gunung Sibayak dengan paket petualangan terbaik kami.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sunrise Hiking">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta"><span><i class="fas fa-mountain"></i> 4-5 Jam</span><span><i class="fas fa-star"></i> 4.9</span></div>
+                        <h3>Sunrise Trekking</h3>
+                        <p>Pendakian dini hari untuk mengejar matahari terbit yang memukau. Cocok untuk pemula.</p>
+                        <div class="card-meta">
+                            <span class="price-tag">IDR 250K</span>
+                            <button class="btn btn-sm btn-gold view-detail"
+                                data-type="tour"
+                                data-name="Paket Sunrise Sibayak"
+                                data-price="IDR 250.000 / Pax"
+                                data-img="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                data-desc="Nikmati pemandangan kawah aktif dan sunrise dari puncak. Perjalanan dimulai jam 4 pagi dari Berastagi."
+                                data-list="Guide Lokal Profesional|Antar Jemput Hotel (Berastagi)|Tiket Masuk Pendakian|Senter / Headlamp|Teh/Kopi Panas di Puncak|Dokumentasi Foto">
+                                Lihat Detail & Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Camping">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta"><span><i class="fas fa-campground"></i> 2 Hari 1 Malam</span><span><i class="fas fa-star"></i> 5.0</span></div>
+                        <h3>Camping Ceria</h3>
+                        <p>Bermalam di bawah bintang di pos pendakian. Pengalaman menyatu dengan alam yang tak terlupakan.</p>
+                        <div class="card-meta">
+                            <span class="price-tag">IDR 450K</span>
+                            <button class="btn btn-sm btn-gold view-detail"
+                                data-type="tour"
+                                data-name="Paket Camping Sibayak"
+                                data-price="IDR 450.000 / Pax"
+                                data-img="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                data-desc="Paket lengkap berkemah tanpa ribet. Kami sediakan tenda, peralatan masak, dan api unggun."
+                                data-list="Tenda & Matras Nyaman|Makan Malam & Sarapan|Peralatan Masak Outdoor|Api Unggun|Guide & Porter|Tiket Masuk & Parkir">
+                                Lihat Detail & Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Private Trip">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta"><span><i class="fas fa-user-tie"></i> Flexible</span><span><i class="fas fa-star"></i> 5.0</span></div>
+                        <h3>Private VIP Trip</h3>
+                        <p>Pendakian eksklusif dengan pelayanan premium. Jadwal fleksibel sesuai keinginan Anda.</p>
+                        <div class="card-meta">
+                            <span class="price-tag">IDR 750K</span>
+                            <button class="btn btn-sm btn-gold view-detail"
+                                data-type="tour"
+                                data-name="Private VIP Sibayak"
+                                data-price="IDR 750.000 / Pax"
+                                data-img="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                data-desc="Layanan VVIP untuk privasi maksimal. Termasuk kunjungan ke Pemandian Air Panas setelah pendakian."
+                                data-list="Private Transport (Innova)|Private Guide|Tiket Masuk & Air Panas|Snack Box Premium|Sarapan Spesial|Video Dokumentasi Drone">
+                                Lihat Detail & Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Detail Paket</h3>
+                <div class="close-modal" onclick="window.closeModal()">&times;</div>
+            </div>
+            
+            <div class="modal-body">
+                <div id="detailView" class="detail-view">
+                    <img id="modalImg" src="" alt="Detail Image" class="modal-hero-img">
+                    
+                    <div class="detail-content">
+                        <div class="modal-title-box">
+                            <h2 id="modalName" style="color:var(--primary); font-family:'Playfair Display',serif; line-height:1.2;"></h2>
+                            <div class="modal-price-large" id="modalPrice"></div>
+                            <p id="modalDesc" style="margin-top:10px; color:var(--secondary); font-size:1rem;"></p>
+                        </div>
+
+                        <div class="features-box">
+                            <h4><i class="fas fa-star" style="color:var(--accent); margin-right:5px;"></i> Fasilitas Termasuk:</h4>
+                            <ul id="modalList" class="custom-list">
+                                </ul>
+                        </div>
+                        
+                        <div style="background-color: #f1f5f9; padding: 15px; border-radius: 12px; font-size: 0.9rem; color: #64748B; border-left: 4px solid #cbd5e1;">
+                            <strong>Catatan:</strong> Harga dapat berubah sewaktu-waktu (High Season/Lebaran/Tahun Baru).
+                        </div>
+                    </div>
+                </div>
+
+                <div id="bookingForm" class="form-view">
+                    <div class="form-card">
+                        <h3 class="form-title" id="formHeaderTitle">Formulir Pemesanan</h3>
+                        <div class="product-summary">
+                            <div class="summary-header">
+                                <div>
+                                    <strong>Produk:</strong> <span id="formProductName" style="display:block; font-size:1.1rem; color:var(--primary);"></span>
+                                </div>
+                                <div style="text-align:right;">
+                                    <strong>Harga:</strong> <span id="formProductPrice" style="display:block; color:var(--accent); font-weight:bold; font-size:1.1rem;"></span>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top:10px;">
+                                <strong style="font-size:0.9rem; color:#475569;">Termasuk:</strong>
+                                <ul id="formFeaturesList" class="summary-features-list">
+                                    </ul>
+                            </div>
+                        </div>
+                        
+                        <form id="dbBookingForm">
+                            <label style="font-size:0.9rem; color:#64748B; margin-bottom:5px; display:block;">Nama Lengkap</label>
+                            <input type="text" id="inpName" class="custom-input" required placeholder="Contoh: Budi Santoso">
+                            
+                            <label style="font-size:0.9rem; color:#64748B; margin-bottom:5px; display:block;">Nomor WhatsApp</label>
+                            <input type="tel" id="inpWa" class="custom-input" required placeholder="Contoh: 08123456789">
+                            
+                            <label style="font-size:0.9rem; color:#64748B; margin-bottom:5px; display:block;">Email</label>
+                            <input type="email" id="inpEmail" class="custom-input" required placeholder="email@contoh.com">
+                            
+                            <label style="font-size:0.9rem; color:#64748B; margin-bottom:5px; display:block;">Tanggal Rencana</label>
+                            <input type="date" id="inpDate" class="custom-input" required>
+                            
+                            <label style="font-size:0.9rem; color:#64748B; margin-bottom:5px; display:block;">Catatan Tambahan</label>
+                            <textarea id="inpNote" class="custom-input" rows="3" placeholder="Jumlah orang, jam penjemputan, dll..."></textarea>
+                            
+                            <div style="display:flex; gap:10px; margin-top:20px;">
+                                <button type="button" class="btn btn-outline" onclick="window.showDetailView()" style="color:var(--primary); border-color:var(--primary); flex:1;">Kembali</button>
+                                <button type="submit" id="btnSubmitDB" class="btn btn-direct" style="flex:2;">Kirim Pesanan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="aboutView" class="detail-view" style="display: none;">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tim TourTravelYou" class="modal-hero-img">
+                    
+                    <div class="about-view-content">
+                        <div class="modal-title-box">
+                            <h2 style="color:var(--primary); font-family:'Playfair Display',serif; margin-bottom:10px;">Cerita Perjalanan Kami</h2>
+                            <p style="color:var(--accent); font-weight:700;">Melayani dengan Hati Sejak 2013</p>
+                        </div>
+
+                        <div class="about-text-block">
+                            <p><strong>TourTravelYou</strong> didirikan pada tahun 2013 di jantung kota wisata Berastagi, Sumatera Utara. Berawal dari kecintaan kami terhadap keindahan alam Indonesia, khususnya Tanah Karo dan Danau Toba, kami berkomitmen untuk memperkenalkan kekayaan budaya dan alam ini kepada dunia.</p>
+                            <br>
+                            <p>Selama lebih dari satu dekade, kami telah bertumbuh menjadi salah satu mitra perjalanan terpercaya yang melayani ribuan wisatawan, baik domestik maupun mancanegara. Kami percaya bahwa perjalanan bukan sekadar mengunjungi tempat baru, tetapi tentang menciptakan kenangan yang abadi.</p>
+                        </div>
+
+                        <div class="features-box">
+                            <h4><i class="fas fa-bullseye" style="color:var(--accent); margin-right:5px;"></i> Visi & Misi</h4>
+                            <ul class="about-list">
+                                <li>Menjadi penyedia layanan pariwisata terdepan di Sumatera Utara yang mengutamakan kearifan lokal.</li>
+                                <li>Memberikan pelayanan prima dengan standar keamanan dan kenyamanan tertinggi.</li>
+                                <li>Menyediakan armada transportasi yang bersih, terawat, dan legal.</li>
+                                <li>Menawarkan harga yang kompetitif tanpa mengurangi kualitas layanan.</li>
+                            </ul>
+                        </div>
+
+                        <div class="features-box" style="background: white; border-color: var(--accent);">
+                            <h4><i class="fas fa-check-circle" style="color:var(--accent); margin-right:5px;"></i> Mengapa Memilih Kami?</h4>
+                            <p style="color:var(--secondary); font-size:0.95rem;">
+                                Kami memiliki tim supir dan pemandu wisata yang tidak hanya berpengalaman dalam mengemudi, tetapi juga memiliki pengetahuan mendalam tentang sejarah dan budaya setempat. Bersama kami, Anda tidak hanya diantar, tetapi dipandu layaknya keluarga sendiri.
+                            </p>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <a href="#contact" onclick="window.closeModal()" class="btn btn-gold">Hubungi Kami Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer" id="modalActionFooter">
+                <button id="directBookBtn" class="btn btn-direct" onclick="window.showBookingForm('direct')">
+                    <i class="fas fa-paper-plane"></i> Pesan Langsung
+                </button>
+
+                <a id="waLink" href="#" target="_blank" class="btn btn-wa">
+                    <i class="fab fa-whatsapp"></i> Chat WhatsApp
+                </a>
+
+                <button id="webBookBtn" class="btn btn-web" onclick="window.showBookingForm('web')">
+                    <i class="fas fa-globe"></i> Booking Online
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header"><h2>Tentang Kami</h2></div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>TourTravelYou</h3>
+                    <p>Mitra perjalanan terpercaya sejak 2013. Melayani ribuan wisatawan dengan sepenuh hati.</p>
+                    <button class="btn btn-gold" onclick="window.openAbout()">Lihat Selengkapnya</button>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tim Kami">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: #F1F5F9;">
+        <div class="container">
+            <div class="section-header"><h2>Hubungi Kami</h2></div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-info-item"><i class="fas fa-map-marker-alt"></i><div><h4>Alamat</h4><p>Jl. Jamin Ginting, Berastagi</p></div></div>
+                    <div class="contact-info-item"><i class="fas fa-phone"></i><div><h4>Telepon / WA</h4><p>+62 822 7636 8335</p></div></div>
+                </div>
+                <form action="#">
+                    <input type="text" class="form-control" placeholder="Nama Lengkap">
+                    <input type="email" class="form-control" placeholder="Alamat Email">
+                    <textarea class="form-control" rows="5" placeholder="Pesan Anda..."></textarea>
+                    <button type="submit" class="btn btn-gold" style="width:100%;">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">TourTravel<span>You</span></a>
+            <p>&copy; 2025 TourTravelYou. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="float-container">
+        <div class="float-btn float-chat" onclick="window.toggleChatWidget()">
+            <i class="fas fa-comments"></i>
+        </div>
+
+        <a href="https://wa.me/6282276368335?text=Halo%20Admin%20TourTravelYou,%20saya%20butuh%20bantuan." class="float-btn float-wa" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <div id="chatWidget" class="chat-widget-container">
+        <div class="chat-header">
+            <div>
+                <h4>Customer Service</h4>
+                <span>Online &bull; Siap Membantu</span>
+            </div>
+            <div class="close-chat" onclick="window.toggleChatWidget()">&times;</div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message-bubble msg-in">
+                Halo! Selamat datang di TourTravelYou. Ada yang bisa kami bantu hari ini?
+                <span class="msg-time">Sekarang</span>
+            </div>
+        </div>
+        <form id="chatForm" class="chat-input-area">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Tulis pesan..." required autocomplete="off">
+            <button type="submit" class="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <script type="module">
+        // --- 1. SETUP FIREBASE ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // >> ISI KONFIGURASI FIREBASE ANDA DI SINI <<
+        const firebaseConfig = {
+            apiKey: "AIzaSyAAq6nC5wIUUEeyJNVl9mjj5fBtvoyZMhM",
+            authDomain: "jdjeiwwssw.firebaseapp.com",
+            projectId: "jdjeiwwssw",
+            storageBucket: "jdjeiwwssw.firebasestorage.app",
+            messagingSenderId: "798647715940",
+            appId: "1:798647715940:web:752ae31948b8656d1c7771",
+            measurementId: "G-0P3VV162PW"
+        };
+
+        // Inisialisasi Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- 2. LOGIKA UI & INTERAKSI ---
+        
+        // Navbar Toggle
+        window.toggleMenu = function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.85)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // --- UNIVERSAL FULL SCREEN MODAL LOGIC ---
+        const modal = document.getElementById("detailModal");
+        const detailButtons = document.querySelectorAll(".view-detail");
+        
+        const detailView = document.getElementById("detailView");
+        const bookingForm = document.getElementById("bookingForm");
+        const aboutView = document.getElementById("aboutView"); 
+        const modalActionFooter = document.getElementById("modalActionFooter");
+        const dbForm = document.getElementById("dbBookingForm");
+        const btnSubmitDB = document.getElementById("btnSubmitDB");
+        
+        let currentBookingMode = 'web'; 
+        let currentFeaturesText = ""; 
+        let rawFeaturesList = []; 
+
+        // Event Listener untuk Tombol Detail Produk
+        detailButtons.forEach(btn => {
+            btn.addEventListener("click", function() {
+                const type = this.getAttribute("data-type");
+                const name = this.getAttribute("data-name");
+                const price = this.getAttribute("data-price");
+                const img = this.getAttribute("data-img");
+                const desc = this.getAttribute("data-desc");
+                const listData = this.getAttribute("data-list");
+
+                document.getElementById("modalName").innerText = name;
+                document.getElementById("modalPrice").innerText = price;
+                document.getElementById("modalImg").src = img;
+                document.getElementById("modalDesc").innerText = desc;
+                
+                document.getElementById("formProductName").innerText = name;
+                document.getElementById("formProductPrice").innerText = price;
+
+                const listContainer = document.getElementById("modalList");
+                listContainer.innerHTML = ""; 
+                currentFeaturesText = ""; 
+                rawFeaturesList = [];
+
+                if (listData) {
+                    const items = listData.split('|');
+                    items.forEach(item => {
+                        const li = document.createElement("li");
+                        li.innerHTML = `<i class="fas fa-check"></i> ${item}`;
+                        listContainer.appendChild(li);
+                        
+                        currentFeaturesText += `- ${item}\n`;
+                        rawFeaturesList.push(item);
+                    });
+                }
+
+                let message = "";
+                if (type === 'car') {
+                    message = `Halo Admin TourTravelYou,%0A%0ASaya ingin sewa mobil *${name}*.%0AHarga: ${price}%0A%0AMohon info ketersediaannya.`;
+                } else {
+                    message = `Halo Admin TourTravelYou,%0A%0ASaya tertarik dengan paket *${name}*.%0AHarga: ${price}%0A%0AMohon info ketersediaannya.`;
+                }
+                document.getElementById("waLink").href = `https://wa.me/6282276368335?text=${message}`;
+
+                window.showDetailView();
+                modal.style.display = "block";
+                document.body.style.overflow = "hidden"; 
+            });
+        });
+
+        // Fungsi Membuka Detail Produk
+        window.showDetailView = function() {
+            detailView.style.display = "block";
+            bookingForm.style.display = "none";
+            aboutView.style.display = "none"; 
+            modalActionFooter.style.display = "grid"; 
+            document.getElementById("modalTitle").innerText = "Detail Paket";
+        }
+
+        // Fungsi Membuka Form Booking
+        window.showBookingForm = function(mode) {
+            currentBookingMode = mode;
+            detailView.style.display = "none";
+            aboutView.style.display = "none"; 
+            bookingForm.style.display = "block";
+            modalActionFooter.style.display = "none";
+            
+            const summaryList = document.getElementById("formFeaturesList");
+            summaryList.innerHTML = "";
+            rawFeaturesList.forEach(item => {
+                const li = document.createElement("li");
+                li.innerText = item;
+                summaryList.appendChild(li);
+            });
+            
+            if(mode === 'direct') {
+                document.getElementById("modalTitle").innerText = "Pesan Langsung";
+                document.getElementById("formHeaderTitle").innerText = "Form Pesan Langsung";
+                btnSubmitDB.className = "btn btn-direct";
+                btnSubmitDB.style.flex = "2";
+            } else {
+                document.getElementById("modalTitle").innerText = "Booking Online";
+                document.getElementById("formHeaderTitle").innerText = "Form Booking Online";
+                btnSubmitDB.className = "btn btn-web";
+                btnSubmitDB.style.flex = "2";
+            }
+        }
+
+        // Fungsi Membuka Tentang Kami
+        window.openAbout = function() {
+            detailView.style.display = "none";
+            bookingForm.style.display = "none";
+            aboutView.style.display = "block"; 
+            
+            modalActionFooter.style.display = "none";
+            
+            document.getElementById("modalTitle").innerText = "Tentang Kami";
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        window.closeModal = function() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto"; 
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                window.closeModal();
+            }
+        }
+
+        // --- 3. LOGIKA SUBMIT BOOKING KE FIREBASE ---
+        dbForm.addEventListener("submit", async function(e) {
+            e.preventDefault();
+            
+            const originalBtnText = btnSubmitDB.innerHTML;
+            btnSubmitDB.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            btnSubmitDB.disabled = true;
+
+            const name = document.getElementById("inpName").value;
+            const wa = document.getElementById("inpWa").value;
+            const email = document.getElementById("inpEmail").value;
+            const date = document.getElementById("inpDate").value;
+            const note = document.getElementById("inpNote").value;
+            const product = document.getElementById("formProductName").innerText;
+            const price = document.getElementById("formProductPrice").innerText;
+            
+            const sourceLabel = currentBookingMode === 'direct' ? 'Pesan Langsung' : 'Website Booking';
+
+            try {
+                await addDoc(collection(db, "pesanan_travel"), {
+                    sumber: sourceLabel,
+                    nama_pemesan: name,
+                    whatsapp: wa,
+                    email: email,
+                    tanggal_rencana: date,
+                    catatan: note,
+                    produk: product,
+                    harga: price,
+                    fasilitas: rawFeaturesList,
+                    status: "Menunggu Konfirmasi",
+                    dibuat_pada: serverTimestamp()
+                });
+
+                alert(`Terima kasih Sdr/i ${name}!\n\nPesanan via ${sourceLabel}:\n"${product}"\n\nTelah kami terima di sistem. Kami akan segera menghubungi Anda.`);
+                window.closeModal();
+                dbForm.reset();
+
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                alert("Maaf, terjadi kesalahan saat mengirim pesanan. Silakan coba lagi.");
+            } finally {
+                btnSubmitDB.innerHTML = originalBtnText;
+                btnSubmitDB.disabled = false;
+            }
+        });
+
+        // --- 4. LOGIKA LIVE CHAT CUSTOMER SERVICE (PERBAIKAN) ---
+        
+        // Buat Session ID sederhana agar chat tersimpan per user (disimpan di LocalStorage)
+        let chatSessionId = localStorage.getItem('chatSessionId');
+        if (!chatSessionId) {
+            chatSessionId = 'sess_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('chatSessionId', chatSessionId);
+        }
+
+        const chatWidget = document.getElementById('chatWidget');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        // Toggle Buka/Tutup Chat
+        window.toggleChatWidget = function() {
+            if (chatWidget.style.display === 'flex') {
+                chatWidget.style.display = 'none';
+            } else {
+                chatWidget.style.display = 'flex';
+                // Auto scroll ke bawah saat dibuka
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        // Kirim Pesan Chat
+        chatForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // Bersihkan input
+            chatInput.value = '';
+
+            try {
+                // Simpan ke Firestore
+                // Pesan ini juga akan masuk ke Admin jika Admin me-listen koleksi ini
+                await addDoc(collection(db, "live_chat_messages"), {
+                    sessionId: chatSessionId,
+                    text: text,
+                    sender: 'user', // user atau admin
+                    timestamp: serverTimestamp(),
+                    isRead: false // Status untuk admin
+                });
+            } catch (error) {
+                console.error("Gagal kirim chat: ", error);
+            }
+        });
+
+        // Dengar Pesan Real-time (Read Chat)
+        // Kita query pesan berdasarkan sessionId user ini
+        const qChat = query(
+            collection(db, "live_chat_messages"), 
+            where("sessionId", "==", chatSessionId),
+            orderBy("timestamp", "asc")
+        );
+
+        onSnapshot(qChat, (snapshot) => {
+            chatMessages.innerHTML = ''; // Reset UI sebelum render ulang
+            
+            // Pesan Default Sistem
+            const defaultMsg = document.createElement('div');
+            defaultMsg.className = 'message-bubble msg-in';
+            defaultMsg.innerHTML = 'Halo! Selamat datang di TourTravelYou. Ada yang bisa kami bantu hari ini?<span class="msg-time">Otomatis</span>';
+            chatMessages.appendChild(defaultMsg);
+
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                const msgDiv = document.createElement('div');
+                
+                // LOGIKA PENTING: Pembeda Admin dan User
+                // Jika sender == 'user' -> msg-out (Kanan, Hijau/Biru)
+                // Jika sender == 'admin' -> msg-in (Kiri, Putih)
+                const bubbleClass = data.sender === 'user' ? 'msg-out' : 'msg-in';
+                
+                // Penanganan Error Timestamp (PENTING AGAR TIDAK MACET)
+                let timeStr = '...';
+                if(data.timestamp) {
+                    const dateObj = data.timestamp.toDate();
+                    timeStr = dateObj.getHours() + ':' + String(dateObj.getMinutes()).padStart(2, '0');
+                } else {
+                    timeStr = "Sending...";
+                }
+
+                msgDiv.className = `message-bubble ${bubbleClass}`;
+                msgDiv.innerHTML = `${data.text}<span class="msg-time">${timeStr}</span>`;
+                
+                chatMessages.appendChild(msgDiv);
+            });
+
+            // Scroll ke pesan terakhir
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+
+    </script>
+</body>
+    </html>
